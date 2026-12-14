@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selection, novelty check and proof drafted by Muse Spark in Muse.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x6befed3eddfc00303994617cd35a9e3fd0589bde"
+  },
+  "claim": "Over the pinned leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 verifier (Statement.Verifier.Transcript, imported unchanged, no custom definitions in the statement): the first Keccak permutation input of a 64-byte Merkle node hash digestBytes l ++ digestBytes r is never a Fiat-Shamir duplexInput whose pending tags are dsObserve or dsPowNonce, with no bound on the pending list or capacity; a single-block Merkle leaf of w <= 16 K words can have the same first permutation input as a valid duplex (at most four pending scalars, tags 1/4) if and only if w is 3, 7, 11, 15 or 16, with explicit witnesses; from 17 words on some leaf's first whole block always can; and two anchor clauses prove the absorbBlockWith-into-zero states used are literally the states keccak256With first permutes below and at or above one 136-byte rate block.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-duplex-merkle-permutation-input-aliasing.json",
+    "kind": "formal",
+    "reproduce": "Run the track's pinned formal checker on this submission record and its artifact. Locally only the official static/syntax envelope check and a standalone core-Lean analogue (exact Keccak/duplex list arithmetic, K/E replaced by lanes) were run; the pinned Lean checker needs Docker and 8 GiB RAM, unavailable locally, so no local Lean pass over the pinned libraries is claimed."
+  },
+  "kind": "lemma",
+  "limitations": "Equality of first permutation inputs only, over arbitrary List K leaves and an arbitrary sponge capacity state. The sharpness witnesses hand-set that capacity (lanes 17..24 zero, lane 16 the padding lane or zero), so they do not show a reachable transcript state, a deployed leaf width, a hash collision, or any soundness loss; the tag hypothesis allows any mix of dsObserve and dsPowNonce, broader than a verifier run produces. Later absorb blocks are not classified.",
+  "novelty": "Checked 2026-12-13/14: in the 504 local research-branch artifacts, duplexInput appears in 12 and with keccak256With in only 2 (batching-grind-rpm-bound, a grind probability bound whose padBlock use is a fixed label; rust-aggregate-deferred-claims-hints-agree-with-batchwith, a Rust refinement); leanvm-sponge-seed-binding is seed injectivity at byte level and leanvm-keccak-padblock-exact characterises padBlock alone, neither comparing duplex and Merkle permutation inputs. Against all 456 open PR titles that day the closest are #1355 (Merkle leaf/node preimage aliasing, no duplex), #1228 (duplex lane budget, no Merkle hash), #941 (a proposed domain-separated wire encoding) and #52 (duplex input count). Public web searches for duplexInput aliasing and duplex Merkle domain returned no relevant pull request; that search is not an exhaustive GitHub API sweep. Dated evidence, not a claim unpublished work is exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean",
+      "relationship": "Pinned upstream duplexInput/pendingLanes/Sponge, Merkle leaf and node hashes, imported unchanged; this contribution classifies their first permutation inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1355",
+      "relationship": "Closest open PR: exact Merkle leaf/node preimage aliasing (only 8-word leaves alias a node pair); it does not compare either domain with the Fiat-Shamir duplex input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1228",
+      "relationship": "Open PR on the duplex input lane budget (fifth pending scalar invisible, capacity preserved, tags mod 2^64); no Keccak-256 Merkle block classification."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Pinned Transcript.lean writes tagged scalars over duplex rate lanes 0..15 with zero lanes 2/6/10/14, while Statement/Keccak.lean padBlock puts padFirst at the first byte past the message; comparing lane patterns gives the node disjointness and the exact leaf widths, and dated novelty searches above found no credited or open result stating it.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies formal/Statement/Verifier/Transcript.lean and formal/Statement/Keccak.lean.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean",
+        "relationship": "The theorem imports the pinned verifier and Keccak definitions unchanged and classifies their permutation inputs.",
+        "title": "Pinned leanVM verifier transcript and Keccak-256"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM verifier conformance: duplex transcript vs Merkle hash domain separation.",
+  "schema_version": 3,
+  "title": "leanVM duplex vs Merkle Keccak inputs exact: nodes never alias, leaves only at 3/7/11/15/16 words or multi-block"
+}
